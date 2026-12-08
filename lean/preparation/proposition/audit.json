@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base n = 0 yields zero because k ≥ 3, and the base n = 1 yields one. Negative bases are excluded by the source.",
+      "clause": "power-set",
+      "conclusion": "The range is exactly A(k) as a subset of ℤ.",
+      "definitions": "Hooshmand’s A(k) consists of the kth powers of nonnegative integers, represented by a natural base cast to ℤ.",
+      "dependencies": "Uses Set.range, integer exponentiation with a natural exponent and the natural-to-integer cast.",
+      "hypotheses": "The target restricts the fixed exponent to k ≥ 3.",
+      "nonvacuity": "For every admissible k the range contains 0 and 1, witnessed by n = 0 and n = 1 respectively.",
+      "quantifiers": "For each fixed k the range varies n over all naturals.",
+      "scope_and_credit": "Lemma 3.23, p. 23, defines A(k). Parts (ii) and (iii) concern the fixed-base set A[k].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjointness condition compares distinct centers.",
+      "clause": "subfactor-packing",
+      "conclusion": "Pairwise disjoint translates are equivalent to uniqueness of representations as a + b.",
+      "definitions": "PairwiseDisjoint applies to the images of A under the maps a ↦ a + b. Cancellation gives injectivity within each translate.",
+      "dependencies": "Uses Set.PairwiseDisjoint, image and additive cancellation in ℤ.",
+      "hypotheses": "A and B are subsets of the additive group of integers.",
+      "nonvacuity": "For each admissible k, every translate is nonempty. Any singleton center set is a packing.",
+      "quantifiers": "Every pair of distinct members b and c of B indexes disjoint translates.",
+      "scope_and_credit": "Section 1, p. 1, defines the direct product condition and equation (1) gives the difference-set criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a possible starting packing. Maximal packings may be infinite.",
+      "clause": "subfactor-maximality",
+      "conclusion": "B is a subfactor exactly when it is an inclusion-maximal packing.",
+      "definitions": "Maximal uses the subset order on Set ℤ and includes the packing predicate itself.",
+      "dependencies": "Uses Mathlib Maximal and the subset order.",
+      "hypotheses": "The property is packing by the same fixed A(k).",
+      "nonvacuity": "The union of a chain of packings is a packing, so a maximal packing exists by Zorn’s lemma.",
+      "quantifiers": "For each set B the maximality assertion ranges over all packing supersets of B.",
+      "scope_and_credit": "Section 1, p. 1, defines subfactors by inclusion-maximal direct sums. Commutativity identifies both sides.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both finite and infinite subfactors are within scope.",
+      "clause": "equal-cardinality",
+      "conclusion": "All subfactors have equal cardinality. The two extrema over each side coincide, and commutativity identifies the two sides.",
+      "definitions": "Nonempty (B ≃ C) asserts the existence of a bijection between their subtype carriers.",
+      "dependencies": "Uses equivalences of types to express cardinal equality.",
+      "hypotheses": "Both arguments are subfactors for the same A(k) in ℤ.",
+      "nonvacuity": "Subfactors exist, so the upper and lower subindices range over a nonempty family.",
+      "quantifiers": "Every two maximal packings B and C are compared.",
+      "scope_and_credit": "Section 1.2, Definition 1.2, p. 4, equates the four subindices in the definition of index stability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent 3 is included. The two previously established exponents are credited in both translations.",
+      "clause": "exponent-range",
+      "conclusion": "The affirmative target establishes stability for every remaining exponent. Together with the known cases it completes the stability classification. A counterexample would establish an exceptional exponent.",
+      "definitions": "The constrained natural exponent represents precisely the integers k ≥ 3.",
+      "dependencies": "Uses the definitions of powers and indexStable and the natural-number order.",
+      "hypotheses": "Lemma 3.23(b) already establishes stability for k = 1 and k = 2.",
+      "nonvacuity": "The quantified range starts at 3 and contains infinitely many exponents.",
+      "quantifiers": "The statement universally quantifies k over ℕ under 3 ≤ k.",
+      "scope_and_credit": "Hooshmand’s Problem 3.24(i), §3.1, p. 23, separately asks for the difference length, two subindices and stability. This target registers the stability clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22345fad38ce77ccf2c90642a482006a94655c6a9eb54d7d37348ed4657dfcab",
+  "repository": "lean4human/L4H-20261208-085230-561D-Hooshmand324iPerfectPowersIndexStability",
+  "reviewer_operation": "site-review-OhQ_V3sL-y2xM55z-vwf6eWPRlGU0ZVNprCsxt_WYvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the bilingual publication state the same affirmative target for every k ≥ 3. The verified v1 text asks for stability at every positive k and Lemma 3.23(b) gives the two earlier cases. The Lean power range includes zero, the packing condition is equivalent to direct addition, maximality is over supersets, and equality of the four subindices reduces in additive ℤ to equipotence of every two subfactors. The manuscript explains how a proof completes the classification and what a refutation would show. The registered scope is the final clause of 3.24(i). The finite difference length and the two subindex calculations have distinct entries. Hooshmand is the source author and proposer, with the known special cases credited to his Lemmas 3.21 and 3.23.",
+  "source_digest": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Put $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge0}\\}$.",
+      "id": "power-set",
+      "lean_fragment": "Set.range fun n : ℕ => (n : ℤ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the translates $A(k)+b$, indexed by $b\\in B$, are pairwise disjoint.",
+      "id": "subfactor-packing",
+      "lean_fragment": "B.PairwiseDisjoint fun b => (fun a : ℤ => a + b) '' A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subfactor relative to $A(k)$ is a subset $B\\subseteq\\mathbb{Z}$ maximal under inclusion among the sets for which the translates $A(k)+b$, indexed by $b\\in B$, are pairwise disjoint.",
+      "id": "subfactor-maximality",
+      "lean_fragment": "Maximal (Hooshmand324i.packing A) B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index stability means that any two subfactors have the same cardinality.",
+      "id": "equal-cardinality",
+      "lean_fragment": "Nonempty (B ≃ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $A(k)$ is index stable in $\\mathbb{Z}$ for every integer $k\\ge 3$.",
+      "id": "exponent-range",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k → Hooshmand324i.indexStable (Hooshmand324i.powers k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ff5079481aecec86b074ec33a18981690260946",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for stability of A(k) for every k ≥ 3. Combining it with the two known cases would answer the stability clause for every positive exponent.",
+      "credit": "Mohammad Hadi Hooshmand posed the classification in arXiv:2604.08724v1, §3.1, Problem 3.24(i), printed p. 23. Lemma 3.23(b) gives indices 1 and 2 for exponents 1 and 2, with Lemma 3.21 supplying the square case.",
+      "motivation": "The question asks whether all inclusion-maximal families of disjoint integer translates of each perfect-power set have equal cardinality.",
+      "statement": "Prove that $A(k)$ is index stable in $\\mathbb{Z}$ for every integer $k\\ge 3$. The stability part of Problem 3.24(i) asks for a classification for all $k\\ge1$. Lemma 3.23(b) gives stability with index $1$ for $k=1$ and with index $2$ for $k=2$. A proof of the assertion gives the classification together with those cases. A refutation would show that at least one exponent $k\\ge3$ gives instability, leaving the classification of the other exponents to be determined.",
+      "title": "Hooshmand’s Problem 3.24(i) on index stability of perfect kth powers for k ≥ 3"
+    },
+    "zh": {
+      "contribution": "目标断言每个 k ≥ 3 的 A(k) 都指数稳定。结合已知的两个指数，即可完整回答稳定性分类。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 第 3.1 节第 23 页问题 3.24(i) 提出分类。引理 3.23(b) 给出指数 1 和 2 时的共同子指数，引理 3.21 给出平方情形。",
+      "motivation": "原题询问对每个正整数指数，非负整数的相应幂集在整数中形成的极大两两不交平移族是否具有共同基数。",
+      "statement": "证明对每个整数 $k\\ge3$，$A(k)$ 在 $\\mathbb{Z}$ 中都是指数稳定的。问题 3.24(i) 的稳定性部分要求对所有 $k\\ge1$ 作出分类。引理 3.23(b) 已给出 $k=1$ 和 $k=2$ 均稳定，共同子指数分别为 $1$ 和 $2$。证明此命题即可结合这两例完成稳定性分类。否证此命题会表明至少有一个 $k\\ge3$ 对应不稳定的幂集，其余指数仍须分类。",
+      "title": "Hooshmand 问题 3.24(i)：非负整数的 k 次幂集在 k ≥ 3 时的指数稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085230-561D-Hooshmand324iPerfectPowersIndexStability",
+  "review_scope": {
+    "boundary_cases": "The range includes the power of base zero. The target starts at k = 3. Lemma 3.23(b) supplies stability and the common indices at k = 1 and k = 2.",
+    "correspondence": {
+      "conclusion": "Every pair of subfactors for the same k has equipotent carrier.",
+      "correspondence": "Cancellation identifies direct sums with disjoint translates indexed by the right summands. In ℤ left and right coincide, and equality of the upper and lower cardinal indices over a nonempty family is equivalent to pairwise equipotence.",
+      "definitions": "Equation (1) and the preceding text define a subfactor via inclusion-maximal direct addition. Definition 1.2 defines index stability by equality of the four subindices.",
+      "hypotheses": "The ambient group is additive ℤ. Bases are all nonnegative integers. The frozen affirmative statement concerns k ≥ 3.",
+      "reviewer": "site-review-OhQ_V3sL-y2xM55z-vwf6eWPRlGU0ZVNprCsxt_WYvY",
+      "scope": "This is the stability clause for the exponents left by Lemma 3.23(b). Problem 3.24(i) separately requests the upper and lower subindices and the exact finite difference length. Problems 3.24(ii) and (iii) vary the exponent with a fixed base.",
+      "source_statement": "arXiv:2604.08724v1, §3.1, Problem 3.24(i), printed p. 23, final clause “and determine its index stability.” Lemma 3.23 defines A(k) and establishes the first two cases."
+    },
+    "dependencies": "Uses §1 and Definition 1.2 for the subfactor and stability semantics and Lemmas 3.21 and 3.23 for source credit. The Lean target uses standard Mathlib sets, order maximality and equivalences.",
+    "domains": "k and the base n are natural numbers, n is cast to ℤ before taking powers, and the sets and their translates lie in ℤ.",
+    "nonvacuity": "For each exponent the power set is nonempty, singleton center families pack, and the union of a chain of packing families gives an upper bound for applying Zorn’s lemma.",
+    "preparer": "site-publication-8ff5079481aecec86b074ec33a18981690260946",
+    "reviewer": "site-review-OhQ_V3sL-y2xM55z-vwf6eWPRlGU0ZVNprCsxt_WYvY",
+    "source_sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de",
+    "target_digest": "26492823ac70d60a07b91089d11acc2275c25eb10c1130d0e04ee3ca7207dbb0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "§3.1, Problem 3.24(i), printed p. 23, final clause on index stability. Lemma 3.23(b), p. 23, covers k = 1, 2. Equation (1), p. 1, and Definition 1.2, p. 4, specify subfactors and index stability.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand posed the classification in Problem 3.24(i). Lemma 3.23(b) and Lemma 3.21 give the indices 1 and 2 at k = 1 and k = 2. Corollary 3.13 gives a general criterion for index stability with countable index from unbounded gaps in the difference set.",
+    "revision": "8ff5079481aecec86b074ec33a18981690260946",
+    "sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de"
+  },
+  "source_digest": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de",
+  "sources": {
+    "README.md": {
+      "sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Pairwise.Basic\nimport Mathlib.Order.Minimal\n\n/-- The nonnegative-base kth powers in the additive group of integers. -/\ndef Hooshmand324i.powers (k : ℕ) : Set ℤ :=\n  Set.range fun n : ℕ => (n : ℤ) ^ k\n\n/-- The translates A + b with b in B are pairwise disjoint. -/\ndef Hooshmand324i.packing (A B : Set ℤ) : Prop :=\n  B.PairwiseDisjoint fun b => (fun a : ℤ => a + b) '' A\n\n/-- In the additive group of integers, both sides have the same subfactor family. -/\ndef Hooshmand324i.indexStable (A : Set ℤ) : Prop :=\n  ∀ ⦃B C : Set ℤ⦄, Maximal (Hooshmand324i.packing A) B →\n    Maximal (Hooshmand324i.packing A) C → Nonempty (B ≃ C)\n\n/-- The affirmative assertion for the exponents left by Lemma 3.23(b). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → Hooshmand324i.indexStable (Hooshmand324i.powers k)\n",
+    "state": "preparing",
+    "target_digest": "26492823ac70d60a07b91089d11acc2275c25eb10c1130d0e04ee3ca7207dbb0"
+  },
+  "target_id": "proposition"
+}
