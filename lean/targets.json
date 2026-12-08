@@ -24,6 +24,30 @@
           "value": "证明此命题可完成引理 3.23(b) 留下的稳定性分类，并确定其余各次幂集的极大平移装填是否具有共同基数。"
         }
       },
+      "review": {
+        "boundary_cases": "The range includes the power of base zero. The target starts at k = 3. Lemma 3.23(b) supplies stability and the common indices at k = 1 and k = 2.",
+        "correspondence": {
+          "conclusion": "Every pair of subfactors for the same k has equipotent carrier.",
+          "correspondence": "Cancellation identifies direct sums with disjoint translates indexed by the right summands. In ℤ left and right coincide, and equality of the upper and lower cardinal indices over a nonempty family is equivalent to pairwise equipotence.",
+          "definitions": "Equation (1) and the preceding text define a subfactor via inclusion-maximal direct addition. Definition 1.2 defines index stability by equality of the four subindices.",
+          "hypotheses": "The ambient group is additive ℤ. Bases are all nonnegative integers. The frozen affirmative statement concerns k ≥ 3.",
+          "reviewer": "site-review-OhQ_V3sL-y2xM55z-vwf6eWPRlGU0ZVNprCsxt_WYvY",
+          "scope": "This is the stability clause for the exponents left by Lemma 3.23(b). Problem 3.24(i) separately requests the upper and lower subindices and the exact finite difference length. Problems 3.24(ii) and (iii) vary the exponent with a fixed base.",
+          "source_statement": "arXiv:2604.08724v1, §3.1, Problem 3.24(i), printed p. 23, final clause “and determine its index stability.” Lemma 3.23 defines A(k) and establishes the first two cases."
+        },
+        "dependencies": "Uses §1 and Definition 1.2 for the subfactor and stability semantics and Lemmas 3.21 and 3.23 for source credit. The Lean target uses standard Mathlib sets, order maximality and equivalences.",
+        "domains": "k and the base n are natural numbers, n is cast to ℤ before taking powers, and the sets and their translates lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "b207ecfe2d022de4076ee87041441e664cafa70321ca11a51add325649332a05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22345fad38ce77ccf2c90642a482006a94655c6a9eb54d7d37348ed4657dfcab"
+        },
+        "nonvacuity": "For each exponent the power set is nonempty, singleton center families pack, and the union of a chain of packing families gives an upper bound for applying Zorn’s lemma.",
+        "preparer": "site-publication-8ff5079481aecec86b074ec33a18981690260946",
+        "reviewer": "site-review-OhQ_V3sL-y2xM55z-vwf6eWPRlGU0ZVNprCsxt_WYvY",
+        "source_sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de",
+        "target_digest": "26492823ac70d60a07b91089d11acc2275c25eb10c1130d0e04ee3ca7207dbb0"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "8ff5079481aecec86b074ec33a18981690260946",
         "sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26492823ac70d60a07b91089d11acc2275c25eb10c1130d0e04ee3ca7207dbb0"
     }
   }
