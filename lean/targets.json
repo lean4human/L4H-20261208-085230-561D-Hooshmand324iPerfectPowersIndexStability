@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085230-561D-Hooshmand324iPerfectPowersIndexStability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $A(k)$ is index stable in $\\mathbb{Z}$ for every integer $k\\ge 3$. The stability part of Problem 3.24(i) asks for a classification for all $k\\ge1$. Lemma 3.23(b) gives stability with index $1$ for $k=1$ and with index $2$ for $k=2$. A proof of the assertion gives the classification together with those cases. A refutation would show that at least one exponent $k\\ge3$ gives instability, leaving the classification of the other exponents to be determined.",
+          "title": "Hooshmand’s Problem 3.24(i) on index stability of perfect kth powers for k ≥ 3",
+          "value": "A proof completes the index-stability classification left by Lemma 3.23(b) and decides whether the maximal packings by translates of each remaining perfect-power set have a common cardinality."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $k\\ge3$，$A(k)$ 在 $\\mathbb{Z}$ 中都是指数稳定的。问题 3.24(i) 的稳定性部分要求对所有 $k\\ge1$ 作出分类。引理 3.23(b) 已给出 $k=1$ 和 $k=2$ 均稳定，共同子指数分别为 $1$ 和 $2$。证明此命题即可结合这两例完成稳定性分类。否证此命题会表明至少有一个 $k\\ge3$ 对应不稳定的幂集，其余指数仍须分类。",
+          "title": "Hooshmand 问题 3.24(i)：非负整数的 k 次幂集在 k ≥ 3 时的指数稳定性",
+          "value": "证明此命题可完成引理 3.23(b) 留下的稳定性分类，并确定其余各次幂集的极大平移装填是否具有共同基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "§3.1, Problem 3.24(i), printed p. 23, final clause on index stability. Lemma 3.23(b), p. 23, covers k = 1, 2. Equation (1), p. 1, and Definition 1.2, p. 4, specify subfactors and index stability.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand posed the classification in Problem 3.24(i). Lemma 3.23(b) and Lemma 3.21 give the indices 1 and 2 at k = 1 and k = 2. Corollary 3.13 gives a general criterion for index stability with countable index from unbounded gaps in the difference set.",
+        "revision": "8ff5079481aecec86b074ec33a18981690260946",
+        "sha256": "88d39475384f6b9cb3f588d29d81fd7c594ec3fd1c2134fd8bf0a0373b6980de"
+      },
+      "state": "preparing",
+      "target_digest": "26492823ac70d60a07b91089d11acc2275c25eb10c1130d0e04ee3ca7207dbb0"
+    }
+  }
 }
